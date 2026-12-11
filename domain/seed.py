@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from domain import print_runs, protect_zones, frames, stock, briefs
+from domain import print_runs, protect_zones, frames, stock, briefs, wall_mat
 from domain import frame_room
 from runtime.errors import BusinessError
 
@@ -26,7 +26,13 @@ def seed(conn):
         record = source[key]
         if module.current(conn, record["ref"]) is None:
             module.apply(conn, record, "operator")
-    return {"examples": len(source), "desk": 'fit-coast'}
+    if wall_mat.current_plan(conn, wall_mat.DEFAULT_WALL_ID) is None:
+        wall_mat.issue(conn, {
+            "wall_id": wall_mat.DEFAULT_WALL_ID,
+            "source": "展墙装裱配幅单（32 挂位）",
+        }, "operator")
+    return {"examples": len(source), "desk": 'fit-coast',
+            "wall": wall_mat.DEFAULT_WALL_ID}
 
 
 def demo(conn):

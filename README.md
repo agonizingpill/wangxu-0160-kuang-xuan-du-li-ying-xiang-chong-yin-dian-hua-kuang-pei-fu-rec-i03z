@@ -17,6 +17,7 @@
 ```sh
 python3 -m app seed
 python3 -m app demo
+python3 -m app wall-demo
 python3 -m app commands --role operator
 python3 -m app call inspect-fitting-brief --body '{"ref": "fit-coast"}' 
 python3 -m unittest
@@ -40,3 +41,28 @@ python3 -m app call recommend-frame-fit --body '{"fitting": "fit-coast", "finish
 ```
 
 确认数据的在线传播时，查询 `inspect-fitting` 可读取持久化回执。
+
+## 展墙装裱 · 32 挂位配幅单与实裁台账
+
+一面展墙 32 幅照片分四段、每段八幅；照片宽 200mm、框窗宽 203mm，左右留边为整毫米的
+1mm 与 2mm。`domain/wall_mat.py` 在“每段宽窄幅数差 ≤2、半截四幅 2:2、整墙左右卡纸
+总宽相等、换向翻尺最少”的约束下，给出典范配幅：每段重复回文模板 `RRLLLLRR`
+（宽右、宽右、宽左、宽左、宽左、宽左、宽右、宽右），全程仅 8 次换向，整墙左右各 48mm。
+第一幅裁反时，`wall-cut-receipt` 按回执号幂等登账，`inspect-wall-cut` 凭墙号+挂位号
+对照原定与实际，`wall-cut-handover` 逐号标明是否真的下过刀。
+
+完整 32 行定单、最优性证明与事故对账见 [展墙配幅说明](docs/wall-mat.md)，
+机器可读底稿见 `fixtures/wall-mat-orders.json`。
+
+```sh
+python3 -m app wall-demo                                   # 回放开单→第一幅裁反→重试→交班
+python3 -m app call inspect-wall-mat --body '{"wall_id":"wall-exhibition-01"}'
+python3 -m app call wall-cut-receipt --role operator \
+  --body '{"wall_id":"wall-exhibition-01","position_no":1,"actual_wide_side":"left","receipt_ref":"RCV-0001"}'
+python3 -m app call inspect-wall-cut --body '{"wall_id":"wall-exhibition-01","position_no":1}'
+python3 -m app call wall-cut-handover --body '{"wall_id":"wall-exhibition-01"}'
+```
+
+批量配幅接口一趟返回 32 张单，本机经调度入口中位约 7–10ms、经 HTTP 中位约 9.5ms，
+满足一趟不超过 40 毫秒；`tests/test_wall_mat.py` 含 18 个契约、台账、幂等、权限、
+性能与 HTTP 端到端用例。

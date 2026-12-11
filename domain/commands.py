@@ -1,5 +1,5 @@
 """CLI and HTTP command table for 框选 · 独立影像冲印店画框配幅推荐."""
-from domain import print_runs, protect_zones, frames, stock, briefs
+from domain import print_runs, protect_zones, frames, stock, briefs, wall_mat
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -70,3 +70,30 @@ OPERATIONS['hold-frame-fit'] = (frame_room.issue, TEAM)
 OPERATIONS['inspect-frame-hold'] = (frame_room.inspect_hold, ALL)
 OPERATIONS['release-frame-hold'] = (frame_room.release, TEAM)
 NO_REPLAY = NO_REPLAY | {'hold-frame-fit','inspect-frame-hold','release-frame-hold'}
+
+# 展墙装裱：32 挂位四段配幅单 + 实裁回执台账（wall_mat）。
+# 主名按业务术语命名，另登记一组贴近题面用词的别名，指向同一处理器。
+_WALL_READS = (
+    'inspect-wall-mat', 'wall-mat-sheet', 'inspect-wall-layout',
+    'inspect-wall-position', 'inspect-wall-order', 'list-wall-mats',
+    'inspect-wall-cut', 'inspect-cut-record', 'list-wall-cuts',
+    'wall-cut-handover', 'cut-handover',
+)
+OPERATIONS.update({
+    'wall-mat-plan': (wall_mat.issue, TEAM),
+    'wall-layout': (wall_mat.issue, TEAM),
+    'inspect-wall-mat': (wall_mat.sheet, ALL),
+    'wall-mat-sheet': (wall_mat.sheet, ALL),
+    'inspect-wall-layout': (wall_mat.sheet, ALL),
+    'inspect-wall-position': (wall_mat.inspect_line, ALL),
+    'inspect-wall-order': (wall_mat.inspect_line, ALL),
+    'list-wall-mats': (wall_mat.list_plans, ALL),
+    'wall-cut-receipt': (wall_mat.register_cut, TEAM),
+    'cut-record': (wall_mat.register_cut, TEAM),
+    'inspect-wall-cut': (wall_mat.inspect_cut, ALL),
+    'inspect-cut-record': (wall_mat.inspect_cut, ALL),
+    'list-wall-cuts': (wall_mat.list_cuts, ALL),
+    'wall-cut-handover': (wall_mat.handover, ALL),
+    'cut-handover': (wall_mat.handover, ALL),
+})
+NO_REPLAY = NO_REPLAY | frozenset(_WALL_READS)

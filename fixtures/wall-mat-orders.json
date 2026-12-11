@@ -1,0 +1,351 @@
+{
+  "wall_id": "wall-exhibition-01",
+  "title": "展墙装裱配幅单（32 挂位 / 四段每段八幅）",
+  "dimensions_mm": {
+    "photo_width": 200,
+    "photo_height": 300,
+    "window_width": 203,
+    "narrow_margin": 1,
+    "wide_margin": 2
+  },
+  "rules": {
+    "segment_size": 8,
+    "segment_count": 4,
+    "segment_count_gap_max": 2,
+    "half_segment_balanced": true,
+    "whole_wall_left_total_mm_equal_right_total_mm": true,
+    "objective": "minimize wide-side direction changes while cutting in position order"
+  },
+  "chosen_template_per_segment": "RRLLLLRR",
+  "symbol_legend": {
+    "R": "宽边(2mm)在右：左裁1、右裁2",
+    "L": "宽边(2mm)在左：左裁2、右裁1"
+  },
+  "pattern": "RRLLLLRRRRLLLLRRRRLLLLRRRRLLLLRR",
+  "flip_count": 8,
+  "minimum_flips": 8,
+  "optimal_sequence_count_under_rules": 38,
+  "totals_mm": {
+    "left": 48,
+    "right": 48
+  },
+  "flip_after_positions": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "orders": [
+    {
+      "position_no": 1,
+      "segment_no": 1,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 2,
+      "segment_no": 1,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 3,
+      "segment_no": 1,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 4,
+      "segment_no": 1,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 5,
+      "segment_no": 1,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 6,
+      "segment_no": 1,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 7,
+      "segment_no": 1,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 8,
+      "segment_no": 1,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 9,
+      "segment_no": 2,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 10,
+      "segment_no": 2,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 11,
+      "segment_no": 2,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 12,
+      "segment_no": 2,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 13,
+      "segment_no": 2,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 14,
+      "segment_no": 2,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 15,
+      "segment_no": 2,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 16,
+      "segment_no": 2,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 17,
+      "segment_no": 3,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 18,
+      "segment_no": 3,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 19,
+      "segment_no": 3,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 20,
+      "segment_no": 3,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 21,
+      "segment_no": 3,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 22,
+      "segment_no": 3,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 23,
+      "segment_no": 3,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 24,
+      "segment_no": 3,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 25,
+      "segment_no": 4,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 26,
+      "segment_no": 4,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 27,
+      "segment_no": 4,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 28,
+      "segment_no": 4,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 29,
+      "segment_no": 4,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 30,
+      "segment_no": 4,
+      "wide_side": "left",
+      "wide_side_zh": "宽边在左",
+      "left_cut_mm": 2,
+      "right_cut_mm": 1,
+      "direction_change_here": false
+    },
+    {
+      "position_no": 31,
+      "segment_no": 4,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": true
+    },
+    {
+      "position_no": 32,
+      "segment_no": 4,
+      "wide_side": "right",
+      "wide_side_zh": "宽边在右",
+      "left_cut_mm": 1,
+      "right_cut_mm": 2,
+      "direction_change_here": false
+    }
+  ],
+  "incident_rehearsal": {
+    "first_position": 1,
+    "planned_wide_side": "right",
+    "planned_left_cut_mm": 1,
+    "planned_right_cut_mm": 2,
+    "actual_wide_side_cut_reversed": "left",
+    "actual_left_cut_mm": 2,
+    "actual_right_cut_mm": 1,
+    "after_all_32_actuals_segment_gaps": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "after_all_32_actuals_wall_totals_mm": {
+      "left": 49,
+      "right": 47
+    }
+  }
+}

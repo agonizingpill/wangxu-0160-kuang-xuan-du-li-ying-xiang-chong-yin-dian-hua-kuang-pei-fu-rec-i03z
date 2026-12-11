@@ -32,10 +32,12 @@ def initialize(conn):
     known = conn.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='service_metadata'"
     ).fetchone()
-    if known and not migrations and conn.execute(
-        "SELECT 1 FROM service_metadata WHERE name='schema:domain'"
-    ).fetchone():
-        return
+    if known:
+        # Fast path for the steady state: every migration is already recorded and
+        # the runtime tables were created with IF NOT EXISTS on the first boot.
+        applied = {row[0] for row in conn.execute("SELECT name FROM service_metadata")}
+        if {f"schema:{path.name}" for path in migrations} <= applied:
+            return
     conn.execute("BEGIN IMMEDIATE")
     try:
         for sql in statements(BASE / "runtime" / "schema.sql"):
